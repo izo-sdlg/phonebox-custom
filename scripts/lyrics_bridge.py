@@ -922,7 +922,7 @@ def _lookup_imdb_title(query: str, hint_year: int | None) -> dict[str, Any] | No
     return items[0]
 
 
-def _lookup_itunes_tv_art(queries: list[str]) -> str:
+def _lookup_itunes_tv_art(queries: list[str]) -> tuple[str, int | None]:
     seen: set[str] = set()
     for q in queries:
         nq = _norm(q)
@@ -952,30 +952,103 @@ def _lookup_itunes_tv_art(queries: list[str]) -> str:
             if an == nq:
                 uri = _download_data_uri(_itunes_size_variants(art_url))
                 if uri:
-                    return uri
-    return ""
+                    cid = item.get("collectionId")
+                    return uri, int(cid) if isinstance(cid, int) else None
+    return "", None
 
 
-def _lookup_tvmaze_art(query: str) -> tuple[str, int | None]:
+def _parse_runtime_ms(runtime_str: str) -> int:
+    """Parse runtime strings like '21 min', '97 min', '1h 37m' into milliseconds."""
+    s = (runtime_str or "").strip().lower()
+    if not s:
+        return 0
+    hm = re.search(r"(\d+)\s*h(?:ours?|r)?(?:\s*(\d+)\s*m)?", s)
+    if hm:
+        hrs = int(hm.group(1))
+        mins = int(hm.group(2) or 0)
+        total_min = hrs * 60 + mins
+        return total_min * 60_000 if 1 <= total_min <= 600 else 0
+    mm = re.search(r"(\d+)\s*m", s)
+    if mm:
+        mins = int(mm.group(1))
+        return mins * 60_000 if 1 <= mins <= 600 else 0
+    if s.isdigit():
+        mins = int(s)
+        return mins * 60_000 if 1 <= mins <= 600 else 0
+    return 0
+
+
+def _lookup_cinemeta_runtime_ms(imdb_id: str, is_movie: bool) -> int:
+    if not imdb_id or not imdb_id.startswith("tt"):
+        return 0
+    kind = "movie" if is_movie else "series"
+    url = f"https://v3-cinemeta.strem.io/meta/{kind}/{imdb_id}.json"
+    try:
+        st, data, _ = http_json(url, headers={"User-Agent": BROWSER_USER_AGENT}, timeout=6.0)
+    except Exception:
+        return 0
+    if st != 200 or not isinstance(data, dict):
+        return 0
+    meta = data.get("meta")
+    if not isinstance(meta, dict):
+        return 0
+    return _parse_runtime_ms(str(meta.get("runtime") or ""))
+
+
+def _lookup_itunes_episode_runtime_ms(collection_id: int | None) -> int:
+    if not collection_id:
+        return 0
+    try:
+        st, data, _ = http_json(
+            f"https://itunes.apple.com/lookup?id={collection_id}&entity=tvEpisode&limit=10",
+            timeout=6.0,
+        )
+    except Exception:
+        return 0
+    if st != 200 or not isinstance(data, dict):
+        return 0
+    durs = sorted(
+        int(r["trackTimeMillis"])
+        for r in (data.get("results") or [])
+        if isinstance(r, dict)
+        and r.get("wrapperType") == "track"
+        and isinstance(r.get("trackTimeMillis"), (int, float))
+        and 60_000 <= r["trackTimeMillis"] <= 14_400_000
+    )
+    return durs[len(durs) // 2] if durs else 0
+
+
+def _lookup_tvmaze_art(query: str) -> tuple[str, int | None, int]:
     params = urllib.parse.urlencode({"q": query})
     try:
         st, data, _ = http_json(f"https://api.tvmaze.com/singlesearch/shows?{params}", timeout=7.0)
     except Exception:
-        return "", None
+        return "", None, 0
     if st != 200 or not isinstance(data, dict):
-        return "", None
+        return "", None, 0
     img = data.get("image")
-    if not isinstance(img, dict):
-        return "", None
-    url = img.get("medium") or img.get("original") or ""
-    if not url:
-        return "", None
-    uri = _download_data_uri([url])
+    uri = ""
+    if isinstance(img, dict):
+        url = img.get("medium") or img.get("original") or ""
+        if url:
+            uri = _download_data_uri([url])
     yr = None
     prem = str(data.get("premiered") or "")
     if len(prem) >= 4 and prem[:4].isdigit():
         yr = int(prem[:4])
-    return uri, yr
+    rt = data.get("averageRuntime") or data.get("runtime")
+    est_ms = 0
+    if isinstance(rt, (int, float)) and 5 <= rt <= 300:
+        # Streaming originals (webChannel) report real ad-free length; broadcast slots include ~25% ads
+        if data.get("webChannel") and not data.get("network"):
+            est_ms = int(rt * 60_000)
+        elif rt == 30:
+            est_ms = 22 * 60_000
+        elif rt == 60:
+            est_ms = 44 * 60_000
+        else:
+            est_ms = int(rt * 60_000)
+    return uri, yr, est_ms
 
 
 def _lookup_itunes_music_art(title: str, artist: str) -> str:
@@ -1028,7 +1101,8 @@ def fetch_media_art(
             cached = json.loads(cpath.read_text(encoding="utf-8"))
             age = time.time() - float(cached.get("_cachedAt") or 0)
             ttl = 6 * 3600 if not cached.get("uri") else 30 * 86400
-            if age < ttl:
+            has_schema = parsed["kind"] != "video" or ("estDurMs" in cached)
+            if age < ttl and has_schema:
                 cached_entry = cached
         except Exception:
             pass
@@ -1038,21 +1112,24 @@ def fetch_media_art(
         aspect = "square"
         source = ""
         year: int | None = parsed.get("hint_year")
+        est_dur_ms = 0
 
         if parsed["kind"] == "video":
             query = parsed["query"]
             imdb_item = _lookup_imdb_title(query, parsed.get("hint_year"))
+            imdb_id = str((imdb_item or {}).get("id") or "")
             qid = str((imdb_item or {}).get("qid") or "")
             canonical = str((imdb_item or {}).get("l") or "")
             if isinstance((imdb_item or {}).get("y"), int):
                 year = imdb_item["y"]
 
             is_movie = qid in ("movie", "tvMovie", "short")
+            itunes_cid: int | None = None
             if not is_movie:
                 tv_queries = [query]
                 if canonical and _norm(canonical) != _norm(query):
                     tv_queries.append(canonical)
-                uri = _lookup_itunes_tv_art(tv_queries)
+                uri, itunes_cid = _lookup_itunes_tv_art(tv_queries)
                 if uri:
                     aspect = "square"
                     source = "itunes-tv"
@@ -1064,13 +1141,22 @@ def fetch_media_art(
                     aspect = "poster"
                     source = "imdb"
 
-            if not uri and not is_movie:
-                uri, tm_yr = _lookup_tvmaze_art(query)
-                if uri:
+            # Resolve typical ad-free episode / movie duration for players with durMs == 0 (e.g. Disney+ MSE)
+            if imdb_id:
+                est_dur_ms = _lookup_cinemeta_runtime_ms(imdb_id, is_movie)
+            if not est_dur_ms and itunes_cid:
+                est_dur_ms = _lookup_itunes_episode_runtime_ms(itunes_cid)
+
+            if (not uri or not est_dur_ms) and not is_movie:
+                tm_uri, tm_yr, tm_rt = _lookup_tvmaze_art(canonical or query)
+                if not uri and tm_uri:
+                    uri = tm_uri
                     aspect = "poster"
                     source = "tvmaze"
-                    if not year and tm_yr:
-                        year = tm_yr
+                if not year and tm_yr:
+                    year = tm_yr
+                if not est_dur_ms and tm_rt:
+                    est_dur_ms = tm_rt
         elif parsed["kind"] == "music":
             uri = _lookup_itunes_music_art(parsed["query"], parsed["artist"])
             if uri:
@@ -1078,10 +1164,12 @@ def fetch_media_art(
                 source = "itunes-music"
 
         cached_entry = {
+            "v": 2,
             "uri": uri,
             "aspect": aspect,
             "source": source,
             "year": year,
+            "estDurMs": est_dur_ms,
             "_cachedAt": time.time(),
         }
         try:
@@ -1109,6 +1197,7 @@ def fetch_media_art(
         "source": cached_entry.get("source", ""),
         "cleanTitle": parsed.get("clean_title", ""),
         "subtitle": subtitle,
+        "estDurMs": int(cached_entry.get("estDurMs") or 0),
     }
 
 
@@ -1435,14 +1524,16 @@ def main() -> None:
                                 "cleanTitle": art_res.get("cleanTitle", ""),
                                 "subtitle": art_res.get("subtitle", ""),
                                 "source": art_res.get("source", ""),
+                                "estDurMs": int(art_res.get("estDurMs") or 0),
                             }
                             if push_to_phonebox("pb_media_art", art_payload):
                                 last_media_art_pushed = True
                                 log.info(
-                                    "Pushed fallback art (%s/%s, %dB) for %s",
+                                    "Pushed fallback art (%s/%s, %dB, estDur=%dm) for %s",
                                     art_payload["source"],
                                     art_payload["aspect"],
                                     len(art_payload["uri"]),
+                                    art_payload["estDurMs"] // 60_000,
                                     art_payload["cleanTitle"] or title,
                                 )
                         else:

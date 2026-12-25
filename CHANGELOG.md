@@ -1,5 +1,10 @@
 # Changelog — PhoneBox Custom Setup
 
+## 2026-12-25
+- **Barra de progreso y tiempo en vivo para streaming con `durMs == 0` (Disney+, etc.):**
+  - Añadida resolución automática de duración típica sin comerciales (`estDurMs`) en `scripts/lyrics_bridge.py` (Cinemeta por IMDb ID + respaldo de episodios iTunes y TVMaze, con actualización automática de caché v2).
+  - Extendido `W.media` en `scripts/assets/pb_custom.js` y `scripts/assets/lyrics_overlay.js` para mostrar el minuto/segundo real en vivo (`mediaPosMs`) y hacer avanzar la barra con `~MM:SS` cuando el navegador no reporta duración total (`durMs == 0`).
+
 ## 2026-12-24
 - **Portadas automáticas de respaldo para streaming y reproductores sin miniatura (`pb_media_art`):**
   - Añadido resolvedor inteligente en `scripts/lyrics_bridge.py` (`PhoneBoxLyricsBridge`) para cuando Windows SMTC reporta `artId == 0` (p. ej. Disney+, Netflix, Prime Video, Max, Crunchyroll, Apple TV+, Paramount+, Star+, Stremio, Plex, VLC/mpv o música sin carátula).

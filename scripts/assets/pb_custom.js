@@ -300,6 +300,39 @@ function wrapMedia(orig) {
         });
       }
 
+      const syncFallbackProgress = () => {
+        if (destroyed) return;
+        const m = currentMedia();
+        if (!m || m.idle || m.app === 'Internet Radio' || m.durMs > 0) return;
+        const pos = M?.mediaPosMs ? M.mediaPosMs(m) : (Number(m.posMs) || 0);
+        if (!(pos > 0) && !m.playing) return;
+
+        const art = getMatchingFallbackArt(m);
+        const estDurMs = Number(art?.estDurMs) || 0;
+        const fmt = M?.fmtTime || ((ms) => {
+          const s = Math.max(0, Math.floor(ms / 1000));
+          const mn = Math.floor(s / 60);
+          return (mn >= 60 ? Math.floor(mn / 60) + ':' + String(mn % 60).padStart(2, '0') : mn) + ':' + String(s % 60).padStart(2, '0');
+        });
+
+        box.classList.remove('no-length');
+        const posEl = box.querySelector('.m-pos');
+        const durEl = box.querySelector('.m-dur');
+        const fillEl = box.querySelector('.fill');
+
+        if (posEl) posEl.textContent = fmt(pos);
+        if (estDurMs > 0 && pos <= estDurMs) {
+          if (durEl) durEl.textContent = '~' + fmt(estDurMs);
+          if (fillEl) fillEl.style.width = ((pos / estDurMs) * 100).toFixed(2) + '%';
+        } else if (estDurMs > 0) {
+          if (durEl) durEl.textContent = '—';
+          if (fillEl) fillEl.style.width = '100%';
+        } else {
+          if (durEl) durEl.textContent = '—';
+          if (fillEl) fillEl.style.width = '0%';
+        }
+      };
+
       const instNeeds = withNeeds(inst.needs || baseNeeds, 'push');
       const origUpdate = inst.update;
       const origDestroy = inst.destroy;
@@ -310,7 +343,10 @@ function wrapMedia(orig) {
           const res = origUpdate?.call(this, kind, ...rest);
           if (kind !== 'fast') {
             syncFallbackArt();
+            syncFallbackProgress();
             try { lyricsOverlay?.syncLyricsOverlay?.(kind); } catch (_) {}
+          } else {
+            syncFallbackProgress();
           }
           return res;
         },

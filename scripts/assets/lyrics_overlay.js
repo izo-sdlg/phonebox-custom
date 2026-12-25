@@ -477,11 +477,22 @@ function commitSeek(ms) {
   renderFrame();
 }
 
-function paintProgress(posMs, durMs) {
-  const pct = durMs > 0 ? clamp((posMs / durMs) * 100, 0, 100) : 0;
-  fillEl.style.width = pct.toFixed(2) + '%';
-  posEl.textContent = fmtTime(posMs);
-  durEl.textContent = durMs > 0 ? fmtTime(durMs) : '0:00';
+function paintProgress(posMs, durMs, estDurMs = 0) {
+  if (durMs > 0) {
+    const pct = clamp((posMs / durMs) * 100, 0, 100);
+    fillEl.style.width = pct.toFixed(2) + '%';
+    posEl.textContent = fmtTime(posMs);
+    durEl.textContent = fmtTime(durMs);
+  } else if (estDurMs > 0) {
+    const pct = clamp((posMs / estDurMs) * 100, 0, 100);
+    fillEl.style.width = pct.toFixed(2) + '%';
+    posEl.textContent = fmtTime(posMs);
+    durEl.textContent = posMs <= estDurMs ? ('~' + fmtTime(estDurMs)) : '—';
+  } else {
+    fillEl.style.width = '0%';
+    posEl.textContent = fmtTime(posMs);
+    durEl.textContent = '—';
+  }
 }
 
 function updateBadge() {
@@ -607,7 +618,9 @@ function renderFrame() {
   if (!pb) return;
 
   const posMs = pb.posMs();
-  if (!scrubState) paintProgress(posMs, pb.durMs);
+  const mediaArt = resolveFallbackMediaArt(pb);
+  const estDurMs = Number(mediaArt?.estDurMs) || 0;
+  if (!scrubState) paintProgress(posMs, pb.durMs, estDurMs);
 
   if (curLyricsStatus !== 'ok' || !lines.length) return;
 
