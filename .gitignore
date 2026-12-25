@@ -1,0 +1,14 @@
+# Build outputs, downloaded APKs, and third-party binaries
+build/
+tools/*.jar
+*.apk
+*.exe
+*.zip
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Live config contains local LAN / webhook tokens and device serial — never push
+config/config.json

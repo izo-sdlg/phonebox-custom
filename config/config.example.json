@@ -1,0 +1,920 @@
+{
+  "codexBar": {
+    "providers": [
+      "claude",
+      "codex",
+      "antigravity",
+      "grok"
+    ],
+    "rotate": true,
+    "pageSize": 2,
+    "rotateInterval": 8,
+    "codexLiveQuota": true,
+    "extraCodexHomes": []
+  },
+  "controls": {
+    "allowListening": false,
+    "listenDevice": "",
+    "allowPower": false,
+    "allowOnlineRadioLogos": false,
+    "linuxLevels": false,
+    "linuxListening": false,
+    "actions": [],
+    "profiles": [],
+    "plexPlayerUrl": "http://127.0.0.1:32500"
+  },
+  "deviceSerial": "YOUR_ADB_DEVICE_SERIAL",
+  "ignoredDeviceSerials": [],
+  "trustedUsbSerials": [],
+  "port": 8765,
+  "libreHardwareMonitorPort": 8085,
+  "nvidiaSmi": true,
+  "weather": {
+    "city": "Tallinn",
+    "lat": 59.437,
+    "lon": 24.745,
+    "unit": "celsius",
+    "model": ""
+  },
+  "ping": {
+    "host": "1.1.1.1",
+    "adapters": []
+  },
+  "night": {
+    "enabled": true,
+    "start": "00:30",
+    "end": "07:30",
+    "brightness": 0.02,
+    "torch": "off",
+    "torchMin": 5,
+    "textColor": "warm"
+  },
+  "display": {
+    "wallpaper": {
+      "dim": 45,
+      "blur": 0,
+      "cropX": 50,
+      "cropY": 50,
+      "cropZoom": 100
+    },
+    "language": "auto",
+    "showSeconds": true,
+    "newYearShow": true,
+    "weekStart": "monday",
+    "networkSpeedUnit": "bytes",
+    "hour12": false,
+    "idleReturnSec": 90,
+    "vibrate": true,
+    "confirmHighRiskSecondTap": true,
+    "finishVibrationPattern": "default",
+    "finishVibrationStrength": "default",
+    "finishToast": true,
+    "finishToastSec": 3,
+    "finishSound": false,
+    "approvalSound": false,
+    "notifySound": false,
+    "tapSound": false,
+    "finishTone": "rising",
+    "approvalTone": "beeps",
+    "notifyTone": "beeps",
+    "finishSoundVolume": 70,
+    "volumeKeys": true,
+    "standby": "data",
+    "standbyGraceSec": 30,
+    "orientation": "landscape",
+    "tabletRows": false,
+    "phoneCardEdit": false,
+    "theme": "default",
+    "fontStyle": "system",
+    "eInk": false,
+    "noShadows": false,
+    "widgetFill": 100,
+    "approvalTextSize": 100,
+    "accent": "#2dd4bf",
+    "artTint": true,
+    "autoBrightness": false,
+    "nightWhenDark": false,
+    "nightWhenUnreachable": true,
+    "unreachableNightDelayMin": 5,
+    "proximityWake": true,
+    "pixelShift": false,
+    "pixelShiftDistance": 2,
+    "controlsTop": false,
+    "controlsSide": "none",
+    "pageBar": "dots",
+    "pageBarSide": "bottom",
+    "pageAnimation": "slide",
+    "pageSwipe": "normal",
+    "ringPages": false,
+    "pageEdgesCutout": false,
+    "idleDimMin": 0,
+    "pin": false,
+    "homeScreen": false,
+    "keepAwake": true,
+    "openOnConnect": true,
+    "followComputerLock": false,
+    "wakeOnUnlock": true,
+    "lockPhoneWithShortcut": false,
+    "switchCountdownSec": 3,
+    "touchGraceSec": 20,
+    "minDwellSec": 15,
+    "holdMaxMin": 30,
+    "rotationEnabled": false,
+    "rotationSec": 15
+  },
+  "lan": {
+    "enabled": false,
+    "port": 8766,
+    "extraHosts": [],
+    "token": "CHANGE_ME_LOCAL_LAN_TOKEN",
+    "webhookToken": "CHANGE_ME_LOCAL_WEBHOOK_TOKEN",
+    "browserPanel": false,
+    "browserHosts": []
+  },
+  "wifiAdb": {
+    "autoConnect": false
+  },
+  "usb": {
+    "reconnect": false
+  },
+  "windowsSession": {
+    "follow": false
+  },
+  "updates": {
+    "auto": true,
+    "repo": "ersinkoc/phonebox"
+  },
+  "claude": {
+    "phoneApprovals": true,
+    "timeoutSec": 90,
+    "shareConversation": false,
+    "onlyWhenAway": false,
+    "replyOnStop": false,
+    "answerQuestions": false,
+    "typedAnswers": false,
+    "codexQuestions": false,
+    "codexTypedAnswers": false,
+    "shareSessionTitles": false,
+    "watchWsl": false,
+    "extraCredentialDirs": [],
+    "remoteHooks": false,
+    "remoteMachines": []
+  },
+  "stocks": [],
+  "workBuddy": {
+    "phoneApprovals": false,
+    "answerElicitations": false,
+    "sessions": false,
+    "showProgress": false,
+    "showUsage": false,
+    "shareSessionTitles": false,
+    "progressDetail": "off",
+    "timeoutSec": 90,
+    "onlyWhenAway": false,
+    "alwaysAllow": false,
+    "alwaysCountdownSec": 10
+  },
+  "cursor": {
+    "sessions": false,
+    "watchWsl": false,
+    "phoneApprovals": false
+  },
+  "bridge": {
+    "clipboard": false,
+    "notifications": false,
+    "copyCodes": false
+  },
+  "computerNotifications": {
+    "enabled": false,
+    "apps": [],
+    "titleOnly": false
+  },
+  "batteries": {
+    "corsair": false,
+    "sonix": false,
+    "vgn": false,
+    "linuxReceivers": false,
+    "logitech": false
+  },
+  "pi": {
+    "sessions": false,
+    "shareSessionTitles": false,
+    "phoneApprovals": false
+  },
+  "gentleShell": {
+    "sessions": false,
+    "shareSessionTitles": false,
+    "phoneApprovals": false
+  },
+  "antigravity": {
+    "sessions": false,
+    "shareSessionTitles": false
+  },
+  "vibe": {
+    "sessions": false,
+    "shareSessionTitles": false,
+    "phoneApprovals": false,
+    "timeoutSec": 90
+  },
+  "zcode": {
+    "sessions": false,
+    "shareSessionTitles": false
+  },
+  "minimaxCode": {
+    "sessions": false,
+    "shareSessionTitles": false
+  },
+  "commandCode": {
+    "sessions": false,
+    "shareSessionTitles": false
+  },
+  "hermes": {
+    "sessions": false,
+    "shareSessionTitles": false,
+    "office": false,
+    "shareTaskTitles": false,
+    "taskLimit": 24
+  },
+  "cline": {
+    "sessions": false,
+    "shareSessionTitles": false
+  },
+  "kiro": {
+    "sessions": false,
+    "shareSessionTitles": false,
+    "shareConversation": false
+  },
+  "copilot": {
+    "sessions": false,
+    "watchWsl": false,
+    "shareSessionTitles": false
+  },
+  "llamaSwap": {
+    "url": "",
+    "refreshSeconds": 60
+  },
+  "opencode": {
+    "phoneApprovals": false,
+    "sessions": false,
+    "timeoutSec": 90,
+    "onlyWhenAway": false,
+    "alwaysCountdownSec": 10,
+    "watchWsl": false,
+    "shareSessionTitles": false
+  },
+  "pages": [
+    {
+      "id": "home",
+      "title": "Home",
+      "icon": "🏠",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "clock",
+          "type": "clock",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 4,
+          "options": {
+            "status": true,
+            "weather": true
+          }
+        },
+        {
+          "id": "media",
+          "type": "media",
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 4
+        },
+        {
+          "id": "stat",
+          "type": "stat",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "options": {
+            "metric": "cpu"
+          }
+        },
+        {
+          "id": "stat-2",
+          "type": "stat",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "options": {
+            "metric": "gpu"
+          }
+        },
+        {
+          "id": "stat-3",
+          "type": "stat",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "options": {
+            "metric": "ram"
+          }
+        },
+        {
+          "id": "stat-4",
+          "type": "stat",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "options": {
+            "metric": "net"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI quotas",
+      "icon": "✳️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "quotas",
+          "type": "quotas",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "providers": [
+              "claude",
+              "codex",
+              "antigravity",
+              "grok"
+            ],
+            "rotate": false,
+            "pageSize": 1,
+            "rotateInterval": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Sessions",
+      "icon": "🤖",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "sessions",
+          "type": "sessions",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 6
+        },
+        {
+          "id": "github",
+          "type": "github",
+          "x": 7,
+          "y": 0,
+          "w": 5,
+          "h": 6
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "title": "System",
+      "icon": "📊",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "chart",
+          "type": "chart",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "metrics": [
+              "cpu"
+            ]
+          }
+        },
+        {
+          "id": "chart-2",
+          "type": "chart",
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "metrics": [
+              "gpu"
+            ]
+          }
+        },
+        {
+          "id": "meters",
+          "type": "meters",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 3
+        },
+        {
+          "id": "chart-3",
+          "type": "chart",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "metrics": [
+              "down",
+              "up"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "procs",
+      "title": "Processes",
+      "icon": "⚙️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "processes",
+          "type": "processes",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "title": "Shortcuts",
+      "icon": "🎛️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "shortcuts",
+          "type": "shortcuts",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "columns": 4,
+            "ids": [
+              "terminal",
+              "explorer",
+              "vscode",
+              "browser",
+              "spotify",
+              "calc",
+              "settings",
+              "snip",
+              "taskmgr",
+              "mute",
+              "monitoroff",
+              "lock"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lights",
+      "title": "Luces",
+      "icon": "💡",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "lights-panel",
+          "type": "html",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "html": "<style>\n  :root {\n    --card: rgba(255, 255, 255, 0.045);\n    --card-hi: rgba(255, 255, 255, 0.08);\n    --line: rgba(255, 255, 255, 0.085);\n    --text: #eef2f6;\n    --muted: #8a94a3;\n    --dim: #5b6472;\n    --accent: #2dd4bf;\n    --ok: #22c55e;\n    --err: #ef4444;\n  }\n  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }\n  html, body {\n    width: 100%; height: 100%; overflow: hidden;\n    background: transparent; color: var(--text);\n    font-family: Roboto, \"Segoe UI\", system-ui, sans-serif;\n    font-variant-numeric: tabular-nums;\n  }\n  .shell {\n    display: flex; flex-direction: column; width: 100%; height: 100%;\n    gap: 8px; padding: 2px;\n  }\n  .card {\n    background: var(--card);\n    border: 1px solid var(--line);\n    border-radius: 14px;\n  }\n\n  /* Header bar */\n  .top {\n    display: flex; align-items: center; gap: 8px; padding: 7px 10px; flex: 0 0 auto;\n  }\n  .brand { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }\n  .brand svg { width: 16px; height: 16px; color: var(--accent); flex: 0 0 auto; }\n  .brand-name { font-size: 13px; font-weight: 600; letter-spacing: .01em; }\n  .pill-status {\n    display: flex; align-items: center; gap: 6px;\n    background: rgba(255,255,255,0.035); border: 1px solid var(--line);\n    border-radius: 999px; padding: 3px 9px; font-size: 11px; color: var(--muted);\n    max-width: 150px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;\n  }\n  .dot {\n    width: 7px; height: 7px; border-radius: 50%; background: var(--ok);\n    box-shadow: 0 0 8px currentColor; color: var(--ok); flex: 0 0 auto;\n    transition: background .2s ease, box-shadow .2s ease;\n  }\n\n  /* Segmented tabs */\n  .tabs {\n    display: flex; gap: 4px; flex: 1 1 auto; justify-content: center;\n    background: rgba(255,255,255,0.03); border: 1px solid var(--line);\n    border-radius: 10px; padding: 3px;\n  }\n  .tab {\n    flex: 1; background: transparent; color: var(--muted); border: 1px solid transparent;\n    border-radius: 7px; padding: 5px 6px; font-size: 11px; font-weight: 600;\n    cursor: pointer; text-align: center; white-space: nowrap;\n    transition: background .15s, color .15s, border-color .15s;\n  }\n  .tab.active {\n    background: rgba(45, 212, 191, 0.14); color: var(--text);\n    border-color: rgba(45, 212, 191, 0.45);\n  }\n\n  /* Reactive ON / OFF segmented switch */\n  .pwr-group {\n    display: flex; gap: 4px; flex: 0 0 auto;\n    background: rgba(255,255,255,0.03); border: 1px solid var(--line);\n    border-radius: 10px; padding: 3px;\n  }\n  .pwr {\n    display: flex; align-items: center; gap: 5px;\n    border: 1px solid transparent; border-radius: 7px;\n    padding: 5px 10px; font-size: 11px; font-weight: 700; letter-spacing: .03em;\n    background: transparent; color: var(--dim); opacity: 0.55;\n    cursor: pointer; transition: all .18s ease;\n  }\n  .pwr svg { width: 13px; height: 13px; }\n  .pwr:active { transform: scale(0.95); }\n  .pwr.on.active {\n    opacity: 1;\n    background: rgba(34, 197, 94, 0.20);\n    border-color: rgba(34, 197, 94, 0.65);\n    color: #86efac;\n    box-shadow: 0 0 12px rgba(34, 197, 94, 0.22);\n  }\n  .pwr.off.active {\n    opacity: 1;\n    background: rgba(239, 68, 68, 0.18);\n    border-color: rgba(239, 68, 68, 0.60);\n    color: #fca5a5;\n    box-shadow: 0 0 12px rgba(239, 68, 68, 0.18);\n  }\n\n  /* Main content card */\n  .main {\n    flex: 1 1 auto; min-height: 0; padding: 8px; display: flex; flex-direction: column;\n    transition: opacity .25s ease;\n  }\n  .shell.is-off .main { opacity: 0.52; }\n  .shell.is-off .sliders-row { opacity: 0.52; }\n\n  .pane { display: none; flex-direction: column; gap: 7px; height: 100%; min-height: 0; overflow-y: auto; }\n  .pane.active { display: flex; }\n  .pane::-webkit-scrollbar { width: 4px; }\n  .pane::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 4px; }\n\n  /* Native PhoneBox shortcut-style tiles for Quick Effects */\n  .quick-grid {\n    display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr;\n    gap: 7px; height: 100%;\n  }\n  .tile {\n    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;\n    border-radius: 12px; padding: 6px;\n    background: linear-gradient(180deg, color-mix(in srgb, var(--t, #2dd4bf) 15%, rgba(255,255,255,0.03)), rgba(255,255,255,0.02));\n    border: 1px solid color-mix(in srgb, var(--t, #2dd4bf) 35%, rgba(255,255,255,0.08));\n    color: var(--text); cursor: pointer; transition: transform .1s ease, border-color .15s, background .15s;\n  }\n  .tile svg { width: 17px; height: 17px; color: color-mix(in srgb, var(--t, #eef2f6) 45%, #eef2f6); }\n  .tile span { font-size: 11px; font-weight: 500; text-align: center; line-height: 1.15; color: #dbe3ec; }\n  .tile:active { transform: scale(0.96); }\n  .tile.active {\n    background: linear-gradient(180deg, color-mix(in srgb, var(--t, #2dd4bf) 30%, rgba(255,255,255,0.06)), color-mix(in srgb, var(--t, #2dd4bf) 12%, rgba(255,255,255,0.03)));\n    border-color: color-mix(in srgb, var(--t, #2dd4bf) 85%, #fff);\n    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t, #2dd4bf) 45%, transparent);\n  }\n\n  /* Color swatches */\n  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; flex: 1 1 auto; }\n  .sw {\n    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;\n    border-radius: 12px; padding: 6px 4px;\n    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 20%, rgba(255,255,255,0.03)), rgba(255,255,255,0.02));\n    border: 1px solid color-mix(in srgb, var(--c) 45%, rgba(255,255,255,0.08));\n    color: var(--text); cursor: pointer; transition: transform .1s, border-color .15s;\n  }\n  .sw-orb {\n    width: 20px; height: 20px; border-radius: 50%; background: var(--c);\n    box-shadow: 0 0 10px color-mix(in srgb, var(--c) 55%, transparent);\n    border: 1px solid rgba(255,255,255,0.28);\n  }\n  .sw span { font-size: 10px; font-weight: 600; color: #dbe3ec; }\n  .sw:active { transform: scale(0.95); }\n  .sw.active { border-color: #fff; background: color-mix(in srgb, var(--c) 30%, rgba(255,255,255,0.06)); }\n\n  .picker-bar {\n    display: flex; align-items: center; gap: 10px; flex: 0 0 auto;\n    background: rgba(255,255,255,0.035); border: 1px solid var(--line);\n    border-radius: 10px; padding: 6px 10px;\n  }\n  .picker-bar label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }\n  .picker-bar input[type=color] {\n    width: 38px; height: 24px; border: 1px solid var(--line); border-radius: 6px;\n    background: transparent; cursor: pointer;\n  }\n  .hex-tag { font-size: 11px; color: var(--text); font-family: ui-monospace, monospace; opacity: .85; }\n\n  /* Classic modes */\n  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n  .chip {\n    background: rgba(255,255,255,0.04); color: #dbe3ec; border: 1px solid var(--line);\n    border-radius: 10px; padding: 9px 6px; font-size: 11px; font-weight: 500;\n    cursor: pointer; text-align: center; line-height: 1.2; transition: all .12s;\n  }\n  .chip:active { transform: scale(0.96); }\n  .chip.active {\n    background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.7); color: #fff;\n  }\n\n  /* Symphony RGB */\n  .cats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; flex: 0 0 auto; padding-bottom: 2px; }\n  .cats::-webkit-scrollbar { height: 3px; }\n  .cat {\n    flex: 0 0 auto; background: rgba(255,255,255,0.04); color: var(--muted);\n    border: 1px solid var(--line); border-radius: 999px;\n    padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;\n  }\n  .cat.active {\n    background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.65); color: var(--text);\n  }\n  .stepper {\n    display: flex; align-items: center; gap: 8px; flex: 0 0 auto;\n    background: rgba(255,255,255,0.03); border: 1px solid var(--line);\n    border-radius: 10px; padding: 4px 7px;\n  }\n  .sbtn {\n    background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--line);\n    border-radius: 7px; padding: 4px 11px; font-size: 11px; font-weight: 600; cursor: pointer;\n  }\n  .sbtn:active { transform: scale(0.95); background: rgba(45, 212, 191, 0.2); }\n  .sinfo { flex: 1; text-align: center; font-size: 11px; font-weight: 600; color: var(--text); }\n  .numgrid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; overflow-y: auto; flex: 1 1 auto; }\n  .num {\n    background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--line);\n    border-radius: 8px; padding: 6px 0; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;\n  }\n  .num.active {\n    background: rgba(45, 212, 191, 0.18); border-color: rgba(45, 212, 191, 0.75); color: #fff;\n  }\n\n  /* Bottom native-style slider cards */\n  .sliders-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 0 0 auto; transition: opacity .25s ease; }\n  .sl-card {\n    display: flex; align-items: center; gap: 10px; padding: 6px 12px;\n  }\n  .sl-meta { display: flex; align-items: center; gap: 6px; min-width: 92px; }\n  .sl-meta svg { width: 14px; height: 14px; color: var(--muted); flex: 0 0 auto; }\n  .sl-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }\n  .sl-val { font-size: 12px; font-weight: 700; color: var(--text); min-width: 34px; text-align: right; }\n  .sl-card input[type=range] { flex: 1; accent-color: var(--accent); height: 22px; min-width: 0; }\n</style>\n\n<div class=\"shell is-off\" id=\"shell\">\n  <div class=\"card top\">\n    <div class=\"brand\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"/></svg>\n      <span class=\"brand-name\">Luces</span>\n    </div>\n    <div class=\"pill-status\"><span class=\"dot\" id=\"dot\" style=\"background:#5b6472;color:transparent\"></span><span id=\"statusTxt\">Apagadas</span></div>\n\n    <div class=\"tabs\">\n      <button class=\"tab active\" data-tab=\"quick\" type=\"button\">Rápidos</button>\n      <button class=\"tab\" data-tab=\"color\" type=\"button\">Color</button>\n      <button class=\"tab\" data-tab=\"classic\" type=\"button\">Clásico</button>\n      <button class=\"tab\" data-tab=\"symphony\" type=\"button\">Symphony</button>\n    </div>\n\n    <div class=\"pwr-group\" role=\"group\" aria-label=\"Encendido\">\n      <button class=\"pwr on\" id=\"btnOn\" type=\"button\" aria-pressed=\"false\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M12 2v8\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.8 0\"/></svg>\n        ON\n      </button>\n      <button class=\"pwr off active\" id=\"btnOff\" type=\"button\" aria-pressed=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>\n        OFF\n      </button>\n    </div>\n  </div>\n\n  <div class=\"card main\">\n    <div class=\"pane active\" id=\"pane-quick\">\n      <div class=\"quick-grid\" id=\"quickGrid\"></div>\n    </div>\n\n    <div class=\"pane\" id=\"pane-color\">\n      <div class=\"swatches\" id=\"swatchGrid\"></div>\n      <div class=\"picker-bar\">\n        <label for=\"freeColor\">Color libre</label>\n        <input id=\"freeColor\" type=\"color\" value=\"#2dd4bf\">\n        <span class=\"hex-tag\" id=\"hexVal\">#2DD4BF</span>\n      </div>\n    </div>\n\n    <div class=\"pane\" id=\"pane-classic\">\n      <div class=\"chips\" id=\"classicGrid\"></div>\n    </div>\n\n    <div class=\"pane\" id=\"pane-symphony\">\n      <div class=\"cats\" id=\"symCats\"></div>\n      <div class=\"stepper\">\n        <button class=\"sbtn\" id=\"prevMode\" type=\"button\">‹ Anterior</button>\n        <div class=\"sinfo\" id=\"symInfo\">Básico · Modo 1</div>\n        <button class=\"sbtn\" id=\"nextMode\" type=\"button\">Siguiente ›</button>\n      </div>\n      <div class=\"numgrid\" id=\"symNums\"></div>\n    </div>\n  </div>\n\n  <div class=\"sliders-row\">\n    <div class=\"card sl-card\">\n      <div class=\"sl-meta\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/></svg>\n        <span class=\"sl-lbl\">Brillo</span>\n      </div>\n      <input id=\"brightSl\" type=\"range\" min=\"5\" max=\"100\" step=\"5\" value=\"100\">\n      <span class=\"sl-val\" id=\"brightVal\">100%</span>\n    </div>\n    <div class=\"card sl-card\">\n      <div class=\"sl-meta\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/></svg>\n        <span class=\"sl-lbl\">Velocidad</span>\n      </div>\n      <input id=\"speedSl\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"60\">\n      <span class=\"sl-val\" id=\"speedVal\">60%</span>\n    </div>\n  </div>\n</div>\n\n<script>\n// === CONFIGURABLE DIRECTAMENTE EN PHONEBOX (Páginas -> Luces -> HTML) ===\nconst CONFIG = {\n  defaultBrightness: 100,\n  defaultSpeed: 60,\n  colors: [\n    { name: 'Cálido',   hex: '#ffcf87' },\n    { name: 'Blanco',   hex: '#ffffff' },\n    { name: 'Rojo',     hex: '#ef4444' },\n    { name: 'Naranja',  hex: '#f97316' },\n    { name: 'Amarillo', hex: '#eab308' },\n    { name: 'Verde',    hex: '#22c55e' },\n    { name: 'Cian',     hex: '#06b6d4' },\n    { name: 'Azul',     hex: '#3b82f6' },\n    { name: 'Índigo',   hex: '#6366f1' },\n    { name: 'Morado',   hex: '#a855f7' },\n    { name: 'Magenta',  hex: '#ec4899' },\n    { name: 'Rosa',     hex: '#f472b6' },\n  ],\n  quickEffects: [\n    { label: 'Arcoíris',      icon: 'rainbow', kind: 'effect', type: 1, mode: 1,  color: '#a855f7' },\n    { label: 'Cascada RGB',   icon: 'waves',   kind: 'effect', type: 4, mode: 1,  color: '#06b6d4' },\n    { label: 'Estela Neon',   icon: 'spark',   kind: 'effect', type: 6, mode: 1,  color: '#ec4899' },\n    { label: 'Carrera RGB',   icon: 'bolt',    kind: 'effect', type: 7, mode: 1,  color: '#f97316' },\n    { label: 'Transición',    icon: 'blend',   kind: 'effect', type: 3, mode: 1,  color: '#2dd4bf' },\n    { label: 'Gradiente 7C',  icon: 'layers',  kind: 'effect', type: 0, mode: 10, color: '#6366f1' },\n    { label: 'Salto 7C',      icon: 'pulse',   kind: 'effect', type: 0, mode: 8,  color: '#eab308' },\n    { label: 'Estrobo 7C',    icon: 'flash',   kind: 'effect', type: 0, mode: 21, color: '#ef4444' },\n    { label: 'Relax Cálido',  icon: 'sun',     kind: 'color',  hex: '#ffcf87',    color: '#f59e0b' },\n    { label: 'Gaming Morado', icon: 'drop',    kind: 'color',  hex: '#9b00ff',    color: '#a855f7' },\n    { label: 'Setup Cian',    icon: 'drop',    kind: 'color',  hex: '#00f0ff',    color: '#06b6d4' },\n    { label: 'Blanco Full',   icon: 'sun',     kind: 'color',  hex: '#ffffff',    color: '#94a3b8' },\n  ],\n};\n\nconst ICONS = {\n  rainbow: '<path d=\"M22 17a10 10 0 0 0-20 0\"/><path d=\"M6 17a6 6 0 0 1 12 0\"/><path d=\"M10 17a2 2 0 0 1 4 0\"/>',\n  waves:   '<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>',\n  spark:   '<path d=\"M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z\"/>',\n  bolt:    '<polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/>',\n  blend:   '<circle cx=\"9\" cy=\"9\" r=\"6\"/><circle cx=\"15\" cy=\"15\" r=\"6\"/>',\n  layers:  '<polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 12 12 17 22 12\"/><polyline points=\"2 17 12 22 22 17\"/>',\n  pulse:   '<polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/>',\n  flash:   '<path d=\"M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83\"/>',\n  sun:     '<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/>',\n  drop:    '<path d=\"M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z\"/>',\n};\n\nconst CLASSIC_MODES = [\n  [8,  'Salto 7 colores'],    [7,  'Salto 3 colores'],    [10, 'Gradiente 7 col.'], [9,  'Gradiente 3 col.'],\n  [18, 'Grad. Rojo-Verde'],   [19, 'Grad. Rojo-Azul'],    [20, 'Grad. Verde-Azul'], [11, 'Gradiente Rojo'],\n  [12, 'Gradiente Verde'],    [13, 'Gradiente Azul'],     [14, 'Grad. Amarillo'],   [15, 'Gradiente Cian'],\n  [16, 'Gradiente Morado'],   [17, 'Gradiente Blanco'],   [21, 'Estrobo 7 col.'],   [22, 'Estrobo Rojo'],\n  [23, 'Estrobo Verde'],      [24, 'Estrobo Azul'],       [25, 'Estrobo Amarillo'], [26, 'Estrobo Cian'],\n  [27, 'Estrobo Morado'],     [28, 'Estrobo Blanco'],\n];\n\nconst SYMPHONY_CATS = [\n  { type: 1, name: 'Básico',       count: 47 },\n  { type: 2, name: 'Abrir/Cerrar', count: 20 },\n  { type: 3, name: 'Transición',   count: 20 },\n  { type: 4, name: 'Agua',         count: 18 },\n  { type: 5, name: 'Fluido',       count: 24 },\n  { type: 6, name: 'Estela',       count: 16 },\n  { type: 7, name: 'Carrera',      count: 34 },\n  { type: 8, name: 'Contra',       count: 34 },\n];\n\nlet isOn = false;\nlet statusLabel = 'Apagadas';\nlet statusColor = '#5b6472';\nlet brightness = CONFIG.defaultBrightness;\nlet speed = CONFIG.defaultSpeed;\nlet lastKind = 'color';\nlet activeType = 1;\nlet activeMode = 1;\n\nconst shell = document.getElementById('shell');\nconst dot = document.getElementById('dot');\nconst statusTxt = document.getElementById('statusTxt');\nconst btnOn = document.getElementById('btnOn');\nconst btnOff = document.getElementById('btnOff');\nconst brightSl = document.getElementById('brightSl');\nconst speedSl = document.getElementById('speedSl');\nconst brightVal = document.getElementById('brightVal');\nconst speedVal = document.getElementById('speedVal');\n\nfunction runKey(id, val) {\n  if (window.phonebox && phonebox.run) phonebox.run(id, val);\n}\n\nfunction persistState() {\n  if (window.phonebox && phonebox.save) {\n    phonebox.save({\n      isOn,\n      statusLabel,\n      statusColor,\n      brightness,\n      speed,\n      lastKind,\n      activeType,\n      activeMode,\n      symType: symCat.type,\n      symNum,\n      freeHex: freeColor.value,\n    });\n  }\n}\n\nfunction setPowerVisual(on, label, color, skipSave) {\n  isOn = !!on;\n  shell.classList.toggle('is-off', !isOn);\n  btnOn.classList.toggle('active', isOn);\n  btnOff.classList.toggle('active', !isOn);\n  btnOn.setAttribute('aria-pressed', String(isOn));\n  btnOff.setAttribute('aria-pressed', String(!isOn));\n  if (!isOn) {\n    statusLabel = 'Apagadas';\n    statusColor = '#5b6472';\n    dot.style.background = '#5b6472';\n    dot.style.color = 'transparent';\n    statusTxt.textContent = 'Apagadas';\n  } else {\n    const c = color || '#22c55e';\n    statusLabel = label || 'Encendidas';\n    statusColor = c;\n    dot.style.background = c;\n    dot.style.color = c;\n    statusTxt.textContent = statusLabel;\n  }\n  if (!skipSave) persistState();\n}\n\nfunction clearActiveMarks() {\n  document.querySelectorAll('.tile.active, .sw.active, .chip.active').forEach(el => el.classList.remove('active'));\n}\n\nfunction sendColor(hex, label, sourceEl) {\n  lastKind = 'color';\n  const n = parseInt(hex.replace('#', ''), 16);\n  runKey('light-rgb', n);\n  clearActiveMarks();\n  if (sourceEl) sourceEl.classList.add('active');\n  setPowerVisual(true, label || hex.toUpperCase(), hex);\n}\n\nfunction sendEffect(mtype, mnum, label, color, sourceEl) {\n  lastKind = 'effect';\n  activeType = mtype;\n  activeMode = mnum;\n  const packed = mtype * 100000000 + mnum * 1000000 + brightness * 1000 + speed;\n  runKey('light-mode', packed);\n  if (sourceEl) {\n    clearActiveMarks();\n    sourceEl.classList.add('active');\n  }\n  setPowerVisual(true, label || `Modo ${mtype}.${mnum}`, color || '#2dd4bf');\n}\n\n// Power toggle buttons\nbtnOn.onclick = () => {\n  runKey('light-power', 1);\n  setPowerVisual(true, 'Encendidas', '#22c55e');\n};\nbtnOff.onclick = () => {\n  runKey('light-power', 0);\n  setPowerVisual(false);\n};\n\n// Tabs\ndocument.querySelectorAll('.tab').forEach(t => {\n  t.onclick = () => {\n    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));\n    document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));\n    t.classList.add('active');\n    document.getElementById('pane-' + t.dataset.tab).classList.add('active');\n  };\n});\n\n// Quick effects (PhoneBox native tinted glass tiles)\nconst quickGrid = document.getElementById('quickGrid');\nCONFIG.quickEffects.forEach(item => {\n  const b = document.createElement('button');\n  b.type = 'button';\n  b.className = 'tile';\n  b.style.setProperty('--t', item.color);\n  b.innerHTML = `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">${ICONS[item.icon] || ICONS.spark}</svg><span>${item.label}</span>`;\n  b.onclick = () => {\n    if (item.kind === 'color') sendColor(item.hex, item.label, b);\n    else sendEffect(item.type, item.mode, item.label, item.color, b);\n  };\n  quickGrid.appendChild(b);\n});\n\n// Color swatches + free picker\nconst swatchGrid = document.getElementById('swatchGrid');\nCONFIG.colors.forEach(c => {\n  const b = document.createElement('button');\n  b.type = 'button';\n  b.className = 'sw';\n  b.style.setProperty('--c', c.hex);\n  b.innerHTML = `<span class=\"sw-orb\"></span><span>${c.name}</span>`;\n  b.onclick = () => sendColor(c.hex, c.name, b);\n  swatchGrid.appendChild(b);\n});\nconst freeColor = document.getElementById('freeColor');\nconst hexVal = document.getElementById('hexVal');\nfreeColor.addEventListener('change', () => {\n  hexVal.textContent = freeColor.value.toUpperCase();\n  sendColor(freeColor.value, freeColor.value.toUpperCase());\n});\n\n// Classic RGB modes\nconst classicGrid = document.getElementById('classicGrid');\nCLASSIC_MODES.forEach(([idx, name]) => {\n  const b = document.createElement('button');\n  b.type = 'button';\n  b.className = 'chip';\n  b.textContent = name;\n  b.onclick = () => sendEffect(0, idx, name, '#2dd4bf', b);\n  classicGrid.appendChild(b);\n});\n\n// Symphony RGB categories & modes\nlet symCat = SYMPHONY_CATS[0];\nlet symNum = 1;\nconst symCatsEl = document.getElementById('symCats');\nconst symNumsEl = document.getElementById('symNums');\nconst symInfo = document.getElementById('symInfo');\n\nfunction renderSymNums() {\n  symInfo.textContent = `${symCat.name} · Modo ${symNum} / ${symCat.count}`;\n  symNumsEl.innerHTML = '';\n  for (let i = 1; i <= symCat.count; i++) {\n    const b = document.createElement('button');\n    b.type = 'button';\n    b.className = 'num' + (i === symNum ? ' active' : '');\n    b.textContent = i;\n    b.onclick = () => {\n      symNum = i;\n      renderSymNums();\n      sendEffect(symCat.type, symNum, `${symCat.name} #${symNum}`, '#2dd4bf');\n    };\n    symNumsEl.appendChild(b);\n  }\n}\n\nSYMPHONY_CATS.forEach((cat, ci) => {\n  const b = document.createElement('button');\n  b.type = 'button';\n  b.className = 'cat' + (ci === 0 ? ' active' : '');\n  b.textContent = `${cat.name} (${cat.count})`;\n  b.onclick = () => {\n    symCatsEl.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));\n    b.classList.add('active');\n    symCat = cat;\n    symNum = 1;\n    renderSymNums();\n    sendEffect(symCat.type, symNum, `${symCat.name} #${symNum}`, '#2dd4bf');\n  };\n  symCatsEl.appendChild(b);\n});\ndocument.getElementById('prevMode').onclick = () => {\n  symNum = symNum > 1 ? symNum - 1 : symCat.count;\n  renderSymNums();\n  sendEffect(symCat.type, symNum, `${symCat.name} #${symNum}`, '#2dd4bf');\n};\ndocument.getElementById('nextMode').onclick = () => {\n  symNum = symNum < symCat.count ? symNum + 1 : 1;\n  renderSymNums();\n  sendEffect(symCat.type, symNum, `${symCat.name} #${symNum}`, '#2dd4bf');\n};\nrenderSymNums();\n\n// Sliders\nbrightSl.value = brightness;\nspeedSl.value = speed;\nbrightVal.textContent = brightness + '%';\nspeedVal.textContent = speed + '%';\n\nbrightSl.addEventListener('input', () => { brightVal.textContent = brightSl.value + '%'; });\nbrightSl.addEventListener('change', () => {\n  brightness = Number(brightSl.value);\n  brightVal.textContent = brightness + '%';\n  if (lastKind === 'effect' && isOn) sendEffect(activeType, activeMode, `Brillo ${brightness}%`, '#2dd4bf');\n  else {\n    runKey('light-brightness', brightness);\n    if (isOn) setPowerVisual(true, `Brillo ${brightness}%`, '#eab308');\n    else persistState();\n  }\n});\n\nspeedSl.addEventListener('input', () => { speedVal.textContent = speedSl.value + '%'; });\nspeedSl.addEventListener('change', () => {\n  speed = Number(speedSl.value);\n  speedVal.textContent = speed + '%';\n  if (lastKind === 'effect' && isOn) sendEffect(activeType, activeMode, `Velocidad ${speed}%`, '#2dd4bf');\n  else persistState();\n});\n\n// Start OFF until saved state arrives, without overwriting stored state\nsetPowerVisual(false, 'Apagadas', '#5b6472', true);\n\nif (window.phonebox && phonebox.on) {\n  phonebox.on('saved', (s) => {\n    if (!s || typeof s !== 'object') return;\n    if (typeof s.brightness === 'number') {\n      brightness = s.brightness;\n      brightSl.value = brightness;\n      brightVal.textContent = brightness + '%';\n    }\n    if (typeof s.speed === 'number') {\n      speed = s.speed;\n      speedSl.value = speed;\n      speedVal.textContent = speed + '%';\n    }\n    if (s.lastKind) lastKind = s.lastKind;\n    if (typeof s.activeType === 'number') activeType = s.activeType;\n    if (typeof s.activeMode === 'number') activeMode = s.activeMode;\n    if (typeof s.symType === 'number') {\n      const found = SYMPHONY_CATS.find(c => c.type === s.symType);\n      if (found) {\n        symCat = found;\n        symCatsEl.querySelectorAll('.cat').forEach((el, idx) => {\n          el.classList.toggle('active', SYMPHONY_CATS[idx].type === symCat.type);\n        });\n      }\n    }\n    if (typeof s.symNum === 'number') symNum = s.symNum;\n    renderSymNums();\n    if (typeof s.freeHex === 'string') {\n      freeColor.value = s.freeHex;\n      hexVal.textContent = s.freeHex.toUpperCase();\n    }\n    setPowerVisual(!!s.isOn, s.statusLabel, s.statusColor, true);\n  });\n}\n</script>",
+            "url": "",
+            "transparent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "icon": "🎵",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "media",
+          "type": "media",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 6
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "options": {
+            "status": false,
+            "weather": false
+          }
+        },
+        {
+          "id": "forecast",
+          "type": "forecast",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "h": 4,
+          "options": {
+            "mode": "daily"
+          }
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "title": "Focus",
+      "icon": "🍅",
+      "enabled": false,
+      "widgets": [
+        {
+          "id": "pomodoro",
+          "type": "pomodoro",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 6
+        },
+        {
+          "id": "note",
+          "type": "note",
+          "x": 5,
+          "y": 0,
+          "w": 7,
+          "h": 4,
+          "options": {
+            "text": "Today:\n• \n• \n• "
+          }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "x": 5,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "options": {
+            "status": false,
+            "weather": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "title": "World",
+      "icon": "🌍",
+      "enabled": false,
+      "widgets": [
+        {
+          "id": "worldclock",
+          "type": "worldclock",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2
+        },
+        {
+          "id": "forecast",
+          "type": "forecast",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "h": 4,
+          "options": {
+            "mode": "hourly"
+          }
+        },
+        {
+          "id": "calendar",
+          "type": "calendar",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "h": 4
+        }
+      ]
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "icon": "⌨️",
+      "color": "#4b5563",
+      "cmd": "wt.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "explorer",
+      "label": "Files",
+      "icon": "📁",
+      "color": "#e5b84b",
+      "cmd": "explorer.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "vscode",
+      "label": "VS Code",
+      "icon": "📝",
+      "color": "#2f80ed",
+      "cmd": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "🌐",
+      "color": "#0ea5e9",
+      "cmd": "https://github.com",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "spotify",
+      "label": "Spotify",
+      "icon": "🎧",
+      "color": "#1db954",
+      "cmd": "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\Spotify\\Spotify.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "calc",
+      "label": "Calculator",
+      "icon": "🧮",
+      "color": "#64748b",
+      "cmd": "calc.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "icon": "⚙️",
+      "color": "#94a3b8",
+      "cmd": "ms-settings:",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "snip",
+      "label": "Snip",
+      "icon": "✂️",
+      "color": "#14b8a6",
+      "cmd": "ms-screenclip:",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "taskmgr",
+      "label": "Task Manager",
+      "icon": "📊",
+      "color": "#22c55e",
+      "cmd": "taskmgr.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "mute",
+      "label": "Mute",
+      "icon": "🔇",
+      "color": "#f59e0b",
+      "cmd": "builtin:mute",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "monitoroff",
+      "label": "Screen Off",
+      "icon": "🌙",
+      "color": "#6366f1",
+      "cmd": "builtin:monitor-off",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "lock",
+      "label": "Lock",
+      "icon": "🔒",
+      "color": "#ef4444",
+      "cmd": "builtin:lock",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "light-power",
+      "label": "Luces ON/OFF",
+      "icon": "💡",
+      "color": "#22c55e",
+      "cmd": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\venv\\Scripts\\pythonw.exe",
+      "args": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\scripts\\rhythm_light.py power {value}",
+      "toggle": false,
+      "subPageHold": false,
+      "value": {
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    },
+    {
+      "id": "light-rgb",
+      "label": "Luces Color RGB",
+      "icon": "🎨",
+      "color": "#a855f7",
+      "cmd": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\venv\\Scripts\\pythonw.exe",
+      "args": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\scripts\\rhythm_light.py rgb {value}",
+      "toggle": false,
+      "subPageHold": false,
+      "value": {
+        "min": 0,
+        "max": 16777215,
+        "step": 1
+      }
+    },
+    {
+      "id": "light-brightness",
+      "label": "Luces Brillo",
+      "icon": "☀️",
+      "color": "#eab308",
+      "cmd": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\venv\\Scripts\\pythonw.exe",
+      "args": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\scripts\\rhythm_light.py brightness {value}",
+      "toggle": false,
+      "subPageHold": false,
+      "value": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "light-mode",
+      "label": "Luces Efecto RGB",
+      "icon": "🌈",
+      "color": "#06b6d4",
+      "cmd": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\venv\\Scripts\\pythonw.exe",
+      "args": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\PhoneBox\\scripts\\rhythm_light.py effect {value}",
+      "toggle": false,
+      "subPageHold": false,
+      "value": {
+        "min": 0,
+        "max": 999999999,
+        "step": 1
+      }
+    }
+  ],
+  "rules": [],
+  "charge": {
+    "enabled": false,
+    "reminders": false,
+    "reminderAutoDismiss": false,
+    "min": 50,
+    "max": 80,
+    "method": "ha"
+  },
+  "phones": [],
+  "blockedPhoneIds": [],
+  "calendars": [],
+  "feeds": [],
+  "photos": {
+    "source": "folder",
+    "folder": "",
+    "subfolders": true,
+    "immichUrl": "",
+    "immichKey": "",
+    "immichAlbum": "",
+    "immichAlbumName": ""
+  },
+  "cameras": {
+    "ffmpeg": "",
+    "sources": [],
+    "desktop": false,
+    "desktopOverWifi": false,
+    "extensions": []
+  },
+  "homeAssistant": {},
+  "obs": {
+    "enabled": false,
+    "url": "ws://127.0.0.1:4455"
+  },
+  "discord": {
+    "enabled": false,
+    "allowControl": false,
+    "screenShare": false,
+    "chat": false
+  },
+  "console": {
+    "profiles": [],
+    "gameMode": false
+  },
+  "steam": {
+    "enabled": false
+  },
+  "slack": {
+    "enabled": false
+  },
+  "ollama": {},
+  "zai": {},
+  "minimax": {},
+  "opencodeGo": {},
+  "kimi": {},
+  "quotaAccounts": [],
+  "mqtt": {
+    "enabled": false,
+    "port": 1883,
+    "transport": "tcp",
+    "webSocketPath": "/mqtt",
+    "tls": false,
+    "keepAliveSec": 60,
+    "cleanSession": true,
+    "willQos": 0,
+    "willRetain": false,
+    "subscriptions": [],
+    "actions": []
+  },
+  "klipper": {
+    "enabled": false,
+    "printers": []
+  },
+  "bambu": {
+    "enabled": false,
+    "printers": []
+  },
+  "octoPrint": {
+    "enabled": false,
+    "printers": []
+  },
+  "trueNas": {
+    "enabled": false,
+    "servers": []
+  },
+  "websites": {
+    "enabled": false,
+    "everySec": 60,
+    "sites": []
+  },
+  "trello": {
+    "enabled": false
+  },
+  "gitea": {
+    "enabled": false
+  },
+  "mail": {
+    "enabled": false,
+    "everySec": 120,
+    "accounts": []
+  },
+  "jellyfin": {
+    "enabled": false
+  },
+  "computerTime": {
+    "enabled": false,
+    "idleMin": 5,
+    "ignore": []
+  },
+  "phoneMic": {
+    "enabled": false,
+    "source": "mic-camcorder",
+    "endpoint": "CABLE Input",
+    "latencyMs": 50,
+    "maxBufferMs": 150,
+    "gain": 1,
+    "startMuted": false,
+    "bluetooth": false
+  },
+  "translations": {},
+  "plugins": {}
+}
